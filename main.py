@@ -6,60 +6,48 @@ def main():
     print("--- Preparando pedidos ---")
 
     # Pedido 1: Espresso simple
-    beverage1 = Espresso()
-    print(f"Pedido 1: {beverage1.get_description()} (${beverage1.cost():.2f})")
+    b1 = Espresso()
+    print(f"Pedido 1: {b1.get_description()} (${b1.cost():.2f})")
 
-    # Pedido 2: DarkRoast + doble Mocha + Crema
-    beverage2 = DarkRoast()
-    beverage2 = Mocha(beverage2)
-    beverage2 = Mocha(beverage2)
-    beverage2 = Whip(beverage2)
-    print(f"Pedido 2: {beverage2.get_description()} (${beverage2.cost():.2f})")
+    #Pedido 2: DarkRoast simple
+    b2 = Whip(Mocha(Mocha(DarkRoast)))
+    print(f"Pedido 2: {b2.get_description()} (${b2.cost():.2f}")
 
-    # Pedido 3: HouseBlend + Soy + Mocha + Whip
-    beverage3 = HouseBlend()
-    beverage3 = Soy(beverage3)
-    beverage3 = Mocha(beverage3)
-    beverage3 = Whip(beverage3)
-    print(f"Pedido 3: {beverage3.get_description()} (${beverage3.cost():.2f})")
+    #Pedido 3: HouseBlend + Soy + Mocha + Whip
+    b3 = Whip(Mocha(Soy(HouseBlend)))
+    print(f"Pedido 3: {b3.get_description()} (${b3.cost():.2f}")
 
-    # Pedido 4: Espresso + Caramel
-    beverage4 = Espresso()
-    beverage4 = Caramel(beverage4)
-    print(f"Pedido 4: {beverage4.get_description()} (${beverage4.cost():.2f})")
+    #Pedido 4: Espresso + Caramel
+    b4 = Caramel(Espresso())
+    print(f"Pedido 4: {b4.get_description()} (${b4.cost():.2f}")
 
-    # Pedido 5: HouseBlend + doble Caramel
-    beverage5 = HouseBlend()
-    beverage5 = Caramel(beverage5)
-    beverage5 = Caramel(beverage5)
-    print(f"Pedido 5: {beverage5.get_description()} (${beverage5.cost():.2f})")
+    #Pedido 5: HouseBlend + doble Caramel
+    b5 = Caramel(Caramel(HouseBlend()))
+    print(f"Pedido 4: {b4.get_description()} (${b4.cost():.2f}")
 
-    # Pedido 6: Decaf + Soy + Whip + Caramel
-    beverage6 = Decaf()
-    beverage6 = Soy(beverage6)
-    beverage6 = Whip(beverage6)
-    beverage6 = Caramel(beverage6)
-    print(f"Pedido 6: {beverage6.get_description()} (${beverage6.cost():.2f})")
+    #Pedido 6: Decaf + Soy + Whip + Caramel (cambiando size en la cadena decorada)
 
-    # Pedidos con tamaños
-    # Pedido A: HouseBlend Venti + Soy
-    beverageA = HouseBlend()
-    beverageA.set_size(Beverage.VENTI)
-    beverageA = Soy(beverageA)
-    print(f"Pedido VENTI: {beverageA.get_description()} ({beverageA.get_size()}) ${beverageA.cost():.2f}")
+    b6 = Caramel(Whip(Soy(Decaf())))
+    b6.set_size(Size.GRANDE) #PROPAGA HACIA ADENTRO 
 
-    # Pedido B: Espresso Grande + Caramel
-    beverageB = Espresso()
-    beverageB.set_size(Beverage.GRANDE)
-    beverageB = Caramel(beverageB)
-    print(f"Pedido GRANDE: {beverageB.get_description()} ({beverageB.get_size()}) ${beverageB.cost():.2f}")
+    print(f"Pedido 6: {b6.get_description()} ({b6.get_size().label}) ${b4.cost():.2f}")
 
-    # Pedido C: DarkRoast Tall + Soy + Whip
-    beverageC = DarkRoast()
-    beverageC.set_size(Beverage.TALL)
-    beverageC = Soy(beverageC)
-    beverageC = Whip(beverageC)
-    print(f"Pedido TALL: {beverageC.get_description()} ({beverageC.get_size()}) ${beverageC.cost():.2f}")
+    #Pedidos con tamaños
+    #Pedido A: HouseBlend Venti + Soy 
+    bA = Soy(HouseBlend())
+    bA.set_size(size.VENTI)
+    print(f" Pedido VENTI: {bA.se_description()} ({bA.get_size().label}) ${bA.coast():.2f}")
+
+    #Pedido B: Espresso GRANDE  + Caramel 
+    bB = Caramel(Espresso())
+    bB.set_size(size.GRANDE)
+    print(f" Pedido GRANDE: {bB.se_description()} ({bB.get_size().label}) ${bB.coast():.2f}")
+
+     #Pedido C: DarkRoast Tall  + Soy + Whip 
+    bC = Whip(Soy(DarkRoast()))
+    bC.set_size(size.TALL)
+    print(f" Pedido Tall: {bC.se_description()} ({bC.get_size().label}) ${bC.coast():.2f}")
+
 
 if __name__ == "__main__":
     main()
